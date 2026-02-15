@@ -8,7 +8,7 @@ BYTE_OBJS = $(SOURCES:.ml=.cmo)
 OCAMLOPT = ocamlfind ocamlopt
 OCAMLC = ocamlfind ocamlc
 
-PACKAGES = yojson ocamlfind
+PACKAGES = yojson
 FLAGS = -package $(PACKAGES) -linkpkg -g
 
 all: deps $(TARGET)
@@ -26,6 +26,7 @@ byte: deps $(BYTE_OBJS)
 	$(OCAMLC) $(FLAGS) -c $<
 
 deps:
+	opam install -y ocamlfind
 	@for pkg in $(PACKAGES); do opam install -y $$pkg; done;
 
 clean:
