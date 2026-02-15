@@ -6,6 +6,6 @@ build-ocaml:
   script:
     - opam update
     - make
-artifacts:
+  artifacts:
     paths:
       - ft_turing
