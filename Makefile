@@ -8,7 +8,7 @@ BYTE_OBJS = $(SOURCES:.ml=.cmo)
 OCAMLOPT = ocamlfind ocamlopt
 OCAMLC = ocamlfind ocamlc
 
-PACKAGES = yojson
+PACKAGES = yojson ocamlfind
 FLAGS = -package $(PACKAGES) -linkpkg -g
 
 all: deps $(TARGET)
