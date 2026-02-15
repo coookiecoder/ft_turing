@@ -4,4 +4,8 @@ build-ocaml:
   tags:
     - ocaml-builder
   script:
+    - opam update
     - make
+artifacts:
+    paths:
+      - ft_turing
