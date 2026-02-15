@@ -1,6 +1,6 @@
 TARGET = ft_turing
 
-SOURCES = main.ml
+SOURCES = loader.ml main.ml
 
 OBJS = $(SOURCES:.ml=.cmx)
 BYTE_OBJS = $(SOURCES:.ml=.cmo)
