@@ -9,6 +9,7 @@ OCAMLOPT = ocamlfind ocamlopt
 OCAMLC = ocamlfind ocamlc
 
 PACKAGES = yojson
+PACKAGES_DEPS = ocamlfind.1.9.8 yojson.3.0.0
 FLAGS = -package $(PACKAGES) -linkpkg -g
 
 all: deps $(TARGET)
@@ -26,8 +27,7 @@ byte: deps $(BYTE_OBJS)
 	$(OCAMLC) $(FLAGS) -c $<
 
 deps:
-	opam install -y ocamlfind
-	@for pkg in $(PACKAGES); do opam install -y $$pkg; done;
+	@for pkg in $(PACKAGES_DEPS); do opam install -y $$pkg; done;
 
 clean:
 	rm -f *.cmx *.cmi *.cmo *.o
