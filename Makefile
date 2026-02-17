@@ -42,15 +42,18 @@ depend:
 
 -include .depend
 
-docker:
+docker_build:
 	docker build -t ft_turing .
+
+docker_run:
 	docker run ft_turing machine/unary_sub.json "1111-11="
 	docker run ft_turing machine/unary_add.json "1111+11="
-	docker run ft_turing machine/palindrome_decider.json "0110"
-	docker run ft_turing machine/palindrome_decider.json "0111"
-	docker run ft_turing machine/zero_n_one_n.json "000111"
-	docker run ft_turing machine/zero_n_one_n.json "0001111"
-	docker run ft_turing machine/even_zeros.json.json "00"
-	docker run ft_turing machine/even_zeros.json.json "000"
-	docker run ft_turing machine/universal_turing_machine.json "A;^11+1.;(A,1,A,1,R)|(A,+,B,1,R)|(B,1,B,1,R)|(B,.,C,.,L)|(C,1,H,.,L)"
+	docker run ft_turing machine/palindrome.json "1000000001"
+	docker run ft_turing machine/palindrome.json "10000000011"
+	docker run ft_turing machine/0n1n.json "000111"
+	docker run ft_turing machine/0n1n.json "0001111"
+	docker run ft_turing machine/02n.json "00"
+	docker run ft_turing machine/02n.json "000"
+docker_run_utm:
+	docker run ft_turing machine/universal_turing_machine.json "1.+=|.|ABCDE|A|E|A.A.RA1A1RA+A+RA=B.LB1C=LB+E.LC1C1LC+D1RD1D1RD=E.R|_11+1111="
 
