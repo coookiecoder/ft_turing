@@ -1,6 +1,6 @@
 TARGET = ft_turing
 
-SOURCES = loader.ml main.ml
+SOURCES = loader.ml machine.ml main.ml
 
 OBJS = $(SOURCES:.ml=.cmx)
 BYTE_OBJS = $(SOURCES:.ml=.cmo)
@@ -44,4 +44,4 @@ depend:
 
 docker:
 	docker build -t ft_turing .
-	docker run ft_turing
+	 docker run ft_turing machine/unary_sub.json "111-11="

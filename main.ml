@@ -12,12 +12,16 @@ let print_help (exit_code:int) =
 
 let () =
     let argc = Array.length Sys.argv in
-    if argc != 1 then
-        if Sys.argv.(1) = "--help" || Sys.argv.(1) = "-h" then print_help 0
+    if argc > 1 && (Sys.argv.(1) = "--help" || Sys.argv.(1) = "-h") then print_help 0
     else if argc = 3 then
         let filename = Sys.argv.(1) in
         let machine = Loader.load_machine filename in
 
+        Loader.print_machine machine;
+
+        let input = Sys.argv.(2) in
+
+        Machine.run machine input;
         exit 0
     else
         print_help 1

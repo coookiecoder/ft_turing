@@ -43,6 +43,35 @@ let parse_transitions json =
         )
     with Type_error (msg, _) -> raise (Invalid_description ("Transitions format error: " ^ msg))
 
+let rec string_of_list (string_list:string list) =
+    match string_list with
+        | [] -> ""
+        | [head] -> head
+        | head :: tail -> head ^ " | " ^ string_of_list tail
+
+let string_of_action (action:action) = match action with LEFT -> "LEFT" | RIGHT -> "RIGHT"
+
+let rec string_of_sub_transition (transition: transition list) =
+    match transition with
+    | [] -> ""
+    | [head] -> "[READ : " ^ head.read ^ "; TO STATE : " ^ head.to_state ^ " | WRITE : " ^ head.write ^ "; ACTION : " ^ (string_of_action head.action) ^ "]"
+    | head :: tail -> "[READ : " ^ head.read ^ "; TO STATE : " ^ head.to_state ^ " | WRITE : " ^ head.write ^ "; ACTION : " ^ (string_of_action head.action) ^ "]\n" ^ (string_of_sub_transition tail)
+
+let rec string_of_transitions (trans_list: (string * transition list) list) =
+    match trans_list with
+    | [] -> ""
+    | (name, transition) :: tail -> "FROM : " ^ name ^ "\n" ^ (string_of_sub_transition transition) ^ "\n" ^ string_of_transitions tail
+
+let print_machine machine =
+    print_endline ("MACHINE NAME : " ^ machine.name);
+    print_endline ("MACHINE ALPHABET : " ^ string_of_list machine.alphabet);
+    print_endline ("MACHINE BLANK : " ^ machine.blank);
+    print_endline ("MACHINE STATES : " ^ string_of_list machine.states);
+    print_endline ("MACHINE INITIAL : " ^ machine.initial);
+    print_endline ("MACHINE FINALS : " ^ string_of_list machine.finals);
+    print_endline ("MACHINE TRANSITION : \n" ^ string_of_transitions machine.transitions);
+    ()
+
 let load_machine filename =
     try
         let json = Yojson.Basic.from_file filename in
