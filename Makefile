@@ -41,3 +41,7 @@ depend:
 	ocamldep $(SOURCES) > .depend
 
 -include .depend
+
+docker:
+	docker build -t ft_turing .
+	docker run ft_turing

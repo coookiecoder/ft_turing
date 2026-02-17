@@ -1,8 +1,23 @@
+let print_help (exit_code:int) =
+    print_endline "
+    usage: ft_turing [-h] jsonfile input
+
+    positional arguments:
+        jsonfile            json description of the machine
+        input               input of the machine
+
+    optional arguments:
+        -h, --help          show this help message and exit";
+    exit exit_code
+
 let () =
-    if Array.length Sys.argv != 1 then
+    let argc = Array.length Sys.argv in
+    if argc != 1 then
+        if Sys.argv.(1) = "--help" || Sys.argv.(1) = "-h" then print_help 0
+    else if argc = 3 then
         let filename = Sys.argv.(1) in
         let machine = Loader.load_machine filename in
-  
-        Printf.printf "Successfully loaded machine: %s\n" machine.name;
+
+        exit 0
     else
-        Printf.printf "usage: ft_turing [-h] jsonfile input\n";
+        print_help 1
