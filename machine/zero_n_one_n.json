@@ -1,0 +1,39 @@
+{
+    "name": "zero_n_one_n",
+    "alphabet": [ "0", "1", ".", "y", "n" ],
+    "blank": ".",
+    "states": [ "find_0", "find_1", "check_1", "back", "accept", "reject", "HALT" ],
+    "initial": "find_0",
+    "transitions": {
+        "find_0": [
+            { "read": "0", "to_state": "find_1", "write": ".", "action": "RIGHT" },
+            { "read": ".", "to_state": "accept", "write": ".", "action": "RIGHT" },
+            { "read": "1", "to_state": "reject", "write": "1", "action": "RIGHT" }
+        ],
+        "find_1": [
+            { "read": "0", "to_state": "find_1", "write": "0", "action": "RIGHT" },
+            { "read": "1", "to_state": "find_1", "write": "1", "action": "RIGHT" },
+            { "read": ".", "to_state": "check_1", "write": ".", "action": "LEFT" }
+        ],
+        "check_1": [
+            { "read": "1", "to_state": "back", "write": ".", "action": "LEFT" },
+            { "read": "0", "to_state": "reject", "write": "0", "action": "RIGHT" },
+            { "read": ".", "to_state": "reject", "write": ".", "action": "RIGHT" }
+        ],
+        "back": [
+            { "read": "0", "to_state": "back", "write": "0", "action": "LEFT" },
+            { "read": "1", "to_state": "back", "write": "1", "action": "LEFT" },
+            { "read": ".", "to_state": "find_0", "write": ".", "action": "RIGHT" }
+        ],
+        "accept": [
+            { "read": ".", "to_state": "HALT", "write": "y", "action": "STAY" },
+            { "read": "0", "to_state": "accept", "write": "0", "action": "RIGHT" },
+            { "read": "1", "to_state": "accept", "write": "1", "action": "RIGHT" }
+        ],
+        "reject": [
+            { "read": ".", "to_state": "HALT", "write": "n", "action": "STAY" },
+            { "read": "0", "to_state": "reject", "write": "0", "action": "RIGHT" },
+            { "read": "1", "to_state": "reject", "write": "1", "action": "RIGHT" }
+        ]
+    }
+}

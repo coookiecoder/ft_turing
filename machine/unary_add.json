@@ -1,0 +1,23 @@
+{
+    "name" : "unary_add",
+    "alphabet": [ "1", ".", "+", "=" ],
+    "blank" : ".",
+    "states" : [ "find_plus", "find_equal", "cleanup_equal", "HALT" ],
+    "initial" : "find_plus",
+    "finals" : [ "HALT" ],
+    "transitions" : {
+        "find_plus": [
+            { "read" : "1", "to_state": "find_plus", "write": "1", "action": "RIGHT"},
+            { "read" : "+", "to_state": "find_equal", "write": "1", "action": "RIGHT"}
+        ],
+
+        "find_equal": [
+            { "read" : "1", "to_state": "find_equal", "write": "1", "action": "RIGHT"},
+            { "read" : "=", "to_state": "cleanup_equal" , "write": ".", "action": "LEFT" }
+        ],
+
+        "cleanup_equal": [
+            { "read" : "1", "to_state": "HALT", "write": ".", "action": "LEFT"}
+        ]
+    }
+}

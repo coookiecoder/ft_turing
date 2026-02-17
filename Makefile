@@ -44,4 +44,13 @@ depend:
 
 docker:
 	docker build -t ft_turing .
-	 docker run ft_turing machine/unary_sub.json "111-11="
+	docker run ft_turing machine/unary_sub.json "1111-11="
+	docker run ft_turing machine/unary_add.json "1111+11="
+	docker run ft_turing machine/palindrome_decider.json "0110"
+	docker run ft_turing machine/palindrome_decider.json "0111"
+	docker run ft_turing machine/zero_n_one_n.json "000111"
+	docker run ft_turing machine/zero_n_one_n.json "0001111"
+	docker run ft_turing machine/even_zeros.json.json "00"
+	docker run ft_turing machine/even_zeros.json.json "000"
+	docker run ft_turing machine/universal_turing_machine.json "A;^11+1.;(A,1,A,1,R)|(A,+,B,1,R)|(B,1,B,1,R)|(B,.,C,.,L)|(C,1,H,.,L)"
+

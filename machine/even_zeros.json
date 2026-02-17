@@ -1,0 +1,23 @@
+{
+    "name": "even_zeros",
+    "alphabet": [ "0", ".", "y", "n" ],
+    "blank": ".",
+    "states": [ "even", "odd", "accept", "reject", "HALT" ],
+    "initial": "even",
+    "transitions": {
+        "even": [
+            { "read": "0", "to_state": "odd", "write": "0", "action": "RIGHT" },
+            { "read": ".", "to_state": "accept", "write": ".", "action": "RIGHT" }
+        ],
+        "odd": [
+            { "read": "0", "to_state": "even", "write": "0", "action": "RIGHT" },
+            { "read": ".", "to_state": "reject", "write": ".", "action": "RIGHT" }
+        ],
+        "accept": [
+            { "read": ".", "to_state": "HALT", "write": "y", "action": "STAY" }
+        ],
+        "reject": [
+            { "read": ".", "to_state": "HALT", "write": "n", "action": "STAY" }
+        ]
+    }
+}

@@ -1,0 +1,47 @@
+{
+    "name": "universal_machine_single_char",
+    "alphabet": [ "1", "+", ".", "A", "B", "C", "H", "R", "L", ";", "^", "(", ")", ",", "|" ],
+    "blank": ".",
+    "states": [ "start", "find_virtual_symbol", "load_symbol", "search_transition", "match_state", "match_read", "apply_write", "apply_move", "HALT" ],
+    "initial": "start",
+    "finals": [ "HALT" ],
+    "transitions": {
+        "start": [
+            { "read": "A", "to_state": "find_virtual_symbol", "write": "A", "action": "RIGHT" }
+        ],
+
+        "find_virtual_symbol": [
+            { "read": "^", "to_state": "load_symbol", "write": "^", "action": "RIGHT" },
+            { "read": ";", "to_state": "find_virtual_symbol", "write": ";", "action": "RIGHT" },
+            { "read": "1", "to_state": "find_virtual_symbol", "write": "1", "action": "RIGHT" },
+            { "read": "+", "to_state": "find_virtual_symbol", "write": "+", "action": "RIGHT" }
+        ],
+
+        "load_symbol": [
+            { "read": "1", "to_state": "search_transition", "write": "1", "action": "RIGHT" },
+            { "read": "+", "to_state": "search_transition", "write": "+", "action": "RIGHT" },
+            { "read": ".", "to_state": "search_transition", "write": ".", "action": "RIGHT" }
+        ],
+
+        "search_transition": [
+            { "read": ";", "to_state": "match_state", "write": ";", "action": "RIGHT" },
+            { "read": "(", "to_state": "search_transition", "write": "(", "action": "RIGHT" },
+            { "read": "A", "to_state": "search_transition", "write": "A", "action": "RIGHT" },
+            { "read": "1", "to_state": "search_transition", "write": "1", "action": "RIGHT" },
+            { "read": "|", "to_state": "search_transition", "write": "|", "action": "RIGHT" }
+        ],
+
+        "match_state": [
+            { "read": "(", "to_state": "match_read", "write": "(", "action": "RIGHT" }
+        ],
+
+        "match_read": [
+            { "read": "A", "to_state": "apply_write", "write": "A", "action": "RIGHT" }
+        ],
+
+        "apply_write": [
+            { "read": "H", "to_state": "HALT", "write": "H", "action": "STAY" },
+            { "read": ",", "to_state": "apply_write", "write": ",", "action": "RIGHT" }
+        ]
+    }
+}
