@@ -54,6 +54,7 @@ docker_run:
 	docker run ft_turing machine/0n1n.json "0001111"
 	docker run ft_turing machine/02n.json "00"
 	docker run ft_turing machine/02n.json "000"
+
 docker_run_utm:
 	docker run ft_turing machine/universal_turing_machine.json "1.+=|.|ABCDE|A|E|A.A.RA1A1RA+A+RA=B.LB1C=LB+E.LC1C1LC+D1RD1D1RD=E.R|_11+1111="
 

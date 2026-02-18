@@ -92,3 +92,40 @@ let load_machine filename =
     | Yojson.Json_error msg -> Printf.eprintf "Error: JSON parsing failed: %s\n" msg; exit 1
     | Invalid_description msg -> Printf.eprintf "Error: Invalid machine description: %s\n" msg; exit 1
     | _ -> Printf.eprintf "Error: An unknown error occurred while loading the machine.\n"; exit 1
+
+
+let validate_machine (m : machine) : (unit, string) result =
+    let is_in list item = List.mem item list in
+
+    if not (List.for_all (fun s -> String.length s = 1) m.alphabet) then Error "All alphabet characters must be of length 1."
+    else if not (is_in m.alphabet m.blank) then Error "The blank character must be part of the alphabet."
+    else if not (is_in m.states m.initial) then Error "Initial state is not in the states list."
+    else if not (List.for_all (is_in m.states) m.finals) then Error "Some final states are not defined in the states list."
+    else
+        let check_transition (state_name, trans_list) =
+            if not (is_in m.states state_name) then
+                Error (Printf.sprintf "Transitions defined for unknown state: %s" state_name)
+            else
+                let check_single t =
+                    if not (is_in m.alphabet t.read) then
+                        Error (Printf.sprintf "Transition reads character not in alphabet: %s" t.read)
+                    else if not (is_in m.alphabet t.write) then
+                        Error (Printf.sprintf "Transition writes character not in alphabet: %s" t.write)
+                    else if not (is_in m.states t.to_state) then
+                        Error (Printf.sprintf "Transition goes to unknown state: %s" t.to_state)
+                    else
+                        Ok ()
+                in
+
+                let rec validate_list = function
+                    | [] -> Ok ()
+                    | h :: t -> (match check_single h with Ok () -> validate_list t | err -> err)
+                in
+                validate_list trans_list
+            in
+
+        let rec check_all_transitions = function
+            | [] -> Ok ()
+            | h :: t -> (match check_transition h with Ok () -> check_all_transitions t | err -> err)
+        in
+        check_all_transitions m.transitions
