@@ -1,4 +1,14 @@
 image: ocaml/opam:debian-ocaml-5.1
+
+.test_template:
+  stage: test
+  tags:
+    - ocaml-builder
+  dependencies:
+    - build-ocaml
+  before_script:
+    - chmod +x ./ft_turing
+
 build-ocaml:
   stage: build
   tags:
@@ -9,3 +19,43 @@ build-ocaml:
   artifacts:
     paths:
       - ft_turing
+
+test-unary-sub:
+  extends: .test_template
+  script:
+    - ./ft_turing machine/unary_sub.json "1111-11="
+
+test-unary-add:
+  extends: .test_template
+  script:
+    - ./ft_turing machine/unary_add.json "1111+11="
+
+test-palindrome-pos:
+  extends: .test_template
+  script:
+    - ./ft_turing machine/palindrome.json "1000000001"
+
+test-palindrome-neg:
+  extends: .test_template
+  script:
+    - ./ft_turing machine/palindrome.json "10000000011"
+
+test-0n1n-pos:
+  extends: .test_template
+  script:
+    - ./ft_turing machine/0n1n.json "000111"
+
+test-0n1n-neg:
+  extends: .test_template
+  script:
+    - ./ft_turing machine/0n1n.json "0001111"
+
+test-02n-pos:
+  extends: .test_template
+  script:
+    - ./ft_turing machine/02n.json "00"
+
+test-02n-neg:
+  extends: .test_template
+  script:
+    - ./ft_turing machine/02n.json "000"
