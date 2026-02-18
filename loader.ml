@@ -129,3 +129,5 @@ let validate_machine (m : machine) : (unit, string) result =
             | h :: t -> (match check_transition h with Ok () -> check_all_transitions t | err -> err)
         in
         check_all_transitions m.transitions
+
+let validate_input (input : string) (blank : string) = if String.contains input blank.[0] then Error "The blank character must not be part of the input." else Ok ()

@@ -1,14 +1,5 @@
 image: ocaml/opam:debian-ocaml-5.1
 
-.test_template:
-  stage: test
-  tags:
-    - ocaml-builder
-  dependencies:
-    - build-ocaml
-  before_script:
-    - chmod +x ./ft_turing
-
 build-ocaml:
   stage: build
   tags:
@@ -19,6 +10,15 @@ build-ocaml:
   artifacts:
     paths:
       - ft_turing
+
+.test_template:
+  stage: test
+  tags:
+    - ocaml-builder
+  dependencies:
+    - build-ocaml
+  before_script:
+    - chmod +x ./ft_turing
 
 test-unary-sub:
   extends: .test_template
@@ -59,3 +59,8 @@ test-02n-neg:
   extends: .test_template
   script:
     - ./ft_turing machine/02n.json "000"
+
+test-invalid-input:
+  extends: .test_template
+  script:
+    - ./ft_turing machine/02n.json "00."
