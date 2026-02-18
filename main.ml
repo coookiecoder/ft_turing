@@ -21,7 +21,7 @@ let () =
         Loader.print_machine machine;
 
         let input = Sys.argv.(2) in
-        match Loader.validate_input input machine.blank with Error msg -> print_endline msg; exit 1 | Ok () -> print_endline "Machine is valid !";
+        match Loader.validate_input input machine.blank with Error msg -> print_endline msg; exit 1 | Ok () -> print_endline "Input is valid !";
 
         Machine.run machine input;
         exit 0
