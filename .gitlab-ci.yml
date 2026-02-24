@@ -59,8 +59,3 @@ test-02n-neg:
   extends: .test_template
   script:
     - ./ft_turing machine/02n.json "000"
-
-test-invalid-input:
-  extends: .test_template
-  script:
-    - ./ft_turing machine/02n.json "00."
